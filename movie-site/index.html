@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simplified Flix</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- the moving background is drawn here by effects.js -->
+    <canvas class="background" id="background" aria-hidden="true"></canvas>
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <div id="page">
+    <nav>
+      <div class="logo">
+        <img src="./assets/fes-logo.png" alt="" class="logo__img" />
+        <div class="logo__title"><span>Simplified</span> Flix</div>
+      </div>
+      <form class="search-form" id="searchForm">
+        <input class="search-form__input" type="text" id="searchInput" placeholder="Search movies..." aria-label="Search movies" required />
+        <button class="search-form__button" type="submit">Search</button>
+      </form>
+    </nav>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <h2 class="sidebar__title">Categories</h2>
+        <button class="sidebar__button" data-category="marvel">Marvel</button>
+        <button class="sidebar__button" data-category="starwars">Star Wars</button>
+        <button class="sidebar__button" data-category="batman">Batman</button>
+        <button class="sidebar__button" data-category="potter">Harry Potter</button>
+        <button class="sidebar__button" data-category="jurassic">Jurassic Park</button>
+        <button class="sidebar__button" data-category="halloween">Halloween</button>
+      </aside>
+
+      <main>
+        <!-- the big featured movie at the top -->
+        <section class="hero" id="hero"></section>
+        <div class="controls">
+          <p id="resultsInfo" class="results-info" role="status"></p>
+          <div>
+            <label for="sortSelect">Sort:</label>
+            <select id="sortSelect">
+              <option value="default">Default</option>
+              <option value="a-z">A - Z</option>
+              <option value="z-a">Z - A</option>
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+            </select>
+          </div>
+        </div>
+        <div class="movies-grid" id="moviesGrid"></div>
+      </main>
+    </div>
+
+    <footer>
+      <p>Powered by the OMDb API.</p>
+    </footer>
+    </div>
+
+    <!-- the category transitions play inside this -->
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+    <script src="effects.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

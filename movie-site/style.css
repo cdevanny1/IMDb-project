@@ -1,0 +1,461 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;500;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --color: #e23636; /* script.js changes this for each category */
+  font-family: "Geist", Arial, sans-serif;
+  margin: 0;
+  background: #141414;
+  color: white;
+}
+
+/* ---------- moving background ---------- */
+.background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 0;
+  height: 3px;
+  background: white;
+}
+
+.loading-bar--on {
+  width: 85%;
+  transition: width 2s ease-out;
+}
+
+/* ---------- featured movie ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 400px;
+  padding: 36px;
+  margin-bottom: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+.hero:empty {
+  display: none;
+}
+
+/* the same poster again, big and blurry, as the backdrop */
+.hero__backdrop {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: blur(24px) brightness(0.42);
+}
+
+.hero__text {
+  position: relative;
+  max-width: 520px;
+}
+
+.hero__title {
+  font-size: clamp(30px, 4.5vw, 52px);
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+
+.hero__info {
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.hero__plot {
+  line-height: 1.55;
+  margin: 0 0 22px;
+}
+
+.hero__button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: white;
+  color: black;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero__button:hover {
+  background: #ccc;
+}
+
+.hero__poster {
+  position: relative;
+  width: 220px;
+  flex-shrink: 0;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px black;
+}
+
+/* ---------- navbar ---------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 24px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+}
+
+.logo__img {
+  width: 36px;
+}
+
+.logo__title span {
+  font-weight: 700;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  max-width: 460px;
+}
+
+.search-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+}
+
+.search-form__button {
+  padding: 10px 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background: white;
+  color: black;
+  cursor: pointer;
+}
+
+.search-form__button:hover {
+  background: #ccc;
+}
+
+/* ---------- sidebar and page ---------- */
+.layout {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  width: 190px;
+  flex-shrink: 0;
+  padding: 24px 12px;
+}
+
+.sidebar__title {
+  font-size: 18px;
+  margin: 0 0 12px 12px;
+}
+
+.sidebar__button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 4px;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: white;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sidebar__button:hover {
+  background: #333;
+}
+
+.sidebar__button--active,
+.sidebar__button--active:hover {
+  background: var(--color);
+  font-weight: 700;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 16px 24px 60px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.results-info {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.controls select {
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+
+/* ---------- movies ---------- */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 24px;
+}
+
+.movie-card {
+  color: white;
+  text-decoration: none;
+}
+
+.movie-card__img,
+.movie-card__poster-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 300ms ease;
+}
+
+.movie-card__img {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.movie-card:hover .movie-card__img {
+  transform: translateY(-6px);
+}
+
+.movie-card__poster-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #2a2a2a;
+  color: #bbb;
+}
+
+.movie-card__title {
+  font-size: 16px;
+  margin: 10px 0 4px;
+}
+
+.movie-card__year {
+  margin: 0;
+  color: #bbb;
+}
+
+.skeleton {
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #2a2a2a 25%, #3d3d3d 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+footer {
+  background: rgba(0, 0, 0, 0.75);
+  text-align: center;
+  padding: 8px;
+}
+
+/* ---------- transitions (effects.js moves these) ---------- */
+@property --hole {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  perspective: 1800px;
+}
+
+.overlay--on {
+  display: block;
+}
+
+.overlay > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* a copy of the old page, so we can cut it, burn it or flip it */
+.old-page {
+  background: #0b0b0b;
+  overflow: hidden;
+}
+
+.old-page > canvas,
+.old-page > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.old-page--hole {
+  -webkit-mask-image: radial-gradient(circle, transparent var(--hole), black calc(var(--hole) + 60px));
+  mask-image: radial-gradient(circle, transparent var(--hole), black calc(var(--hole) + 60px));
+}
+
+/* the melted edge left behind by the lightsaber */
+.old-page .hot-glow {
+  background: #ff5a12;
+  filter: blur(9px);
+}
+
+.old-page .hot-edge {
+  background: linear-gradient(90deg, #ffb45e, #fff1cf 30%, #ff9a3c 60%, #ffe3b0);
+}
+
+/* makes the torn page cast a shadow on the new page through the holes */
+.torn-shadow {
+  filter: drop-shadow(0 14px 16px black);
+}
+
+/* the photos in the Halloween transition. Each one is a poster with a soft
+   mask, so only Michael Myers shows and the rest fades into black */
+.overlay .photo {
+  inset: auto;
+  width: auto;
+  max-width: none;
+  opacity: 0;
+}
+
+.overlay .photo--standing {
+  height: 122vh;
+  top: -5vh;
+  left: calc(50vw - 30vh);
+  transform-origin: 36% 40%;
+  filter: grayscale(0.75) contrast(1.2) brightness(2.1);
+  -webkit-mask-image: radial-gradient(ellipse 25% 39% at 36% 40%, black 60%, transparent 100%), radial-gradient(ellipse 15% 13% at 13% 66%, black 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 25% 39% at 36% 40%, black 60%, transparent 100%), radial-gradient(ellipse 15% 13% at 13% 66%, black 40%, transparent 100%);
+}
+
+.overlay .photo--watching {
+  height: 145vh;
+  top: -12vh;
+  right: 0;
+  transform-origin: 100% 42%;
+  filter: grayscale(0.6) contrast(1.25) brightness(1.7);
+  -webkit-mask-image: radial-gradient(ellipse 23% 36% at 86% 42%, black 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 23% 36% at 86% 42%, black 45%, transparent 100%);
+}
+
+.overlay .photo--face {
+  height: 150vh;
+  top: -12vh;
+  left: 0;
+  transform-origin: 0% 40%;
+  filter: grayscale(0.85) contrast(1.25) brightness(0.9);
+  -webkit-mask-image: radial-gradient(ellipse 62% 37% at 12% 38%, black 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 37% at 12% 38%, black 45%, transparent 100%);
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  .search-form {
+    flex-basis: 100%;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: auto;
+    display: flex;
+    overflow-x: auto;
+    padding: 8px;
+    background: #0b0b0b;
+    z-index: 1;
+  }
+
+  .sidebar__title {
+    display: none;
+  }
+
+  .sidebar__button {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 12px 16px 40px;
+  }
+
+  .hero {
+    padding: 20px;
+    gap: 16px;
+    min-height: 0;
+  }
+
+  .hero__poster {
+    width: 105px;
+  }
+
+  .hero__plot {
+    display: none;
+  }
+
+  .movies-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
